@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
+.fastembed_cache/
+
+# Data files (large, re-generatable)
+data/courtlistener/
+data/extractions/
+data/id_map.json
+data/pipeline_state.json
+data/extraction_queue.json
+data/*.redb
+
+# Keep directory structure
+!data/.gitkeep

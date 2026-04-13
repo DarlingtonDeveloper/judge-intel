@@ -1,0 +1,46 @@
+[server]
+grpc_addr = "0.0.0.0:9090"
+http_addr = "0.0.0.0:9091"
+data_dir = "./data"
+
+[schema]
+node_kinds = [
+  "agent", "decision", "fact", "event", "pattern", "observation", "preference",
+  "judge", "opinion", "legal-case", "institution", "publication",
+  "opinion-analysis", "doctrinal-position", "judge-cortex",
+  "case-document", "deponent", "case-issue",
+]
+relations = [
+  "informed_by", "led_to", "applies_to", "contradicts", "supersedes",
+  "depends_on", "related_to", "instance_of",
+  "authored", "cited_approvingly", "cited_distinguishing",
+  "cited_disagreeing", "cited_narrow", "educated_at", "practiced_at",
+  "has_analysis", "holds_position", "has_cortex", "heard_by",
+  "contains_document", "testified", "references_exhibit",
+  "raises_issue", "addresses_issue",
+]
+
+[auto_linker]
+enabled = true
+interval_seconds = 300
+similarity_threshold = 0.75
+max_edges_per_node = 100
+decay_enabled = false
+decay_rate_per_day = 0.0
+
+[score_decay]
+enabled = false
+
+[retention]
+default_ttl_days = 0
+
+[embedding]
+model = "BAAI/bge-small-en-v1.5"
+
+[briefing.roles]
+identity    = ["agent", "judge-cortex"]
+persistent  = ["preference", "doctrinal-position"]
+trackable   = ["legal-case", "case-issue"]
+temporal    = ["event", "opinion"]
+reviewable  = ["pattern", "opinion-analysis"]
+superseding = ["fact", "decision"]

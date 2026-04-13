@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "judge-intel": {
+      "command": "uv",
+      "args": [
+        "--directory", "/Users/michaeldarlington/judge-intel",
+        "run", "python", "-m", "judge_intel.server"
+      ],
+      "env": {
+        "CORTEX_URL": "http://localhost:9091"
+      }
+    }
+  }
+}
